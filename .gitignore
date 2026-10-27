@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+raw
+raw-menu
+raw-photos
+*.tsbuildinfo
+next-env.d.ts
+/reel

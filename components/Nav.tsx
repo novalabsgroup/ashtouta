@@ -33,14 +33,24 @@ export default function Nav() {
   const lenis = useLenis();
 
   useEffect(() => {
-    let last = 0;
+    // Tuck the bar away while reading downward and bring it back when scrolling up. Direction only
+    // counts once it has held for a few pixels, so the small, uneven steps of a finger fling
+    // (or the end of a smooth-scroll ease) can't flip the bar in and out.
+    let last = window.scrollY;
+    let travel = 0;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 40);
-      // Tuck the bar away while reading downward, bring it back on any upward scroll.
-      setHidden(y > 600 && y > last + 4);
-      if (y < last - 4) setHidden(false);
+      const dy = y - last;
       last = y;
+      setScrolled(y > 40);
+      if (y < 600) {
+        travel = 0;
+        setHidden(false);
+        return;
+      }
+      travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+      if (travel > 24) setHidden(true);
+      else if (travel < -24) setHidden(false);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });

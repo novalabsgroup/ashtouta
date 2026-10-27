@@ -159,7 +159,8 @@ function Spotlight({ item, onClose }: { item: MenuItem; onClose: () => void }) {
   return (
     <div className="modal" ref={root} role="dialog" aria-modal="true" aria-label={item.name}>
       <div className="modal__backdrop" onClick={close} />
-      <div className="modal__panel" style={{ ["--accent" as string]: item.accent }}>
+      {/* data-lenis-prevent: Lenis is stopped while the modal is open and would swallow the panel's own scroll. */}
+      <div className="modal__panel" data-lenis-prevent style={{ ["--accent" as string]: item.accent }}>
         <button className="modal__close" onClick={close} aria-label="إغلاق">
           <Close width={20} height={20} />
         </button>
